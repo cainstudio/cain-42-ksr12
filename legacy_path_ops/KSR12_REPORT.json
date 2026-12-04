@@ -1,0 +1,87 @@
+{
+ "schema": "cain42.ksr12.report.v1",
+ "study": "KSR-12",
+ "title": "Compositional operators mined from successful search paths",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "overall_verdict": "NOT_SUPPORTED",
+ "powered": true,
+ "design": {
+  "salts": 4,
+  "dev": 40,
+  "heldout_per_salt": 200,
+  "n_per_domain": 800,
+  "budget": 600,
+  "compute_control": 1200,
+  "operators": 16
+ },
+ "results": {
+  "INT": {
+   "BASE": 0.39875,
+   "MINED": 0.54,
+   "RANDOM": 0.42125,
+   "HUMAN": 0.48125,
+   "COMPUTE": 0.39875
+  },
+  "BOOL": {
+   "BASE": 0.37875,
+   "MINED": 0.52875,
+   "RANDOM": 0.51375,
+   "HUMAN": 0.49875,
+   "COMPUTE": 0.37875
+  }
+ },
+ "contrasts": {
+  "INT": {
+   "MINED_vs_BASE": 0.14125,
+   "MINED_vs_RANDOM": 0.11875,
+   "MINED_vs_HUMAN": 0.05875,
+   "MINED_vs_COMPUTE": 0.14125
+  },
+  "BOOL": {
+   "MINED_vs_BASE": 0.15,
+   "MINED_vs_RANDOM": 0.015,
+   "MINED_vs_HUMAN": 0.03,
+   "MINED_vs_COMPUTE": 0.15
+  }
+ },
+ "mde": {
+  "INT": 0.034916,
+  "BOOL": 0.041215
+ },
+ "hypotheses": {
+  "H1_BASE": true,
+  "H2_RANDOM": false,
+  "H3_HUMAN": false,
+  "H4_COMPUTE": true
+ },
+ "holm": {
+  "H1": 0.0,
+  "H2": 0.410187,
+  "H3": 0.09388,
+  "H4": 0.0
+ },
+ "finding": "Path-mined compositional operators beat the frozen baseline and the 2x compute control in both domains (+0.141/+0.150) at MDE 0.035/0.041. They beat the human-designed library on INT (+0.059, above the 0.05 SESOI) but not on BOOL (+0.030), and beat random operators on INT (+0.119) but not BOOL (+0.015). Because both domains were required, the preregistered verdict is NOT_SUPPORTED; the partial is real.",
+ "gates": {
+  "C_structural": "PARTIAL",
+  "E_first_order_vs_baseline": "SUPPORTED",
+  "F_vs_random": "PARTIAL (INT only)",
+  "G_vs_human": "PARTIAL (INT only)",
+  "H_vs_compute": "SUPPORTED",
+  "I_oracle": "BLOCKED",
+  "N_recursive": "NOT_TESTED",
+  "Q_governance": "SUPPORTED",
+  "R_external": "BLOCKED"
+ },
+ "cost": {
+  "model_calls": 0,
+  "api_usd": 0.0
+ },
+ "limits": [
+  "constructed DSL",
+  "mining uses development solve paths",
+  "one generation",
+  "4 salts",
+  "no external reviewer"
+ ],
+ "next_bottleneck": "The BOOL random control is strong (0.514), so the operator's advantage there is not distinguishable at SESOI. KSR-13 must (a) transfer INT-mined operators into BOOL without retuning, (b) run a second generation that mines operators from the first generation's improved solutions, and (c) size for MDE<=0.05 on the cross-domain contrast."
+}
